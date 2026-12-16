@@ -177,11 +177,13 @@ notes:
   <h3>h3</h3>
 </div>
 
-    # h1
+```markdown
+# h1
 
-    ## h2
+## h2
 
-    ### h3
+### h3
+```
 
 <!-- .element: class="markdown" -->
 
@@ -191,17 +193,19 @@ notes:
 
 Slide without heading.
 
-    <!-- Horizontal slide -->
+```markdown
+<!-- Horizontal slide -->
 
-    ---
+---
 
-    content
+content
 
-    <!-- Vertical slide -->
+<!-- Vertical slide -->
 
-    |||
+|||
 
-    content
+content
+```
 
 <!-- .element: class="markdown" -->
 
@@ -209,9 +213,11 @@ Slide without heading.
 
 Can you see it?
 
-    ### Hidden slide
+```markdown
+### Hidden slide
 
-    <!-- .slide: data-visibility="hidden" -->
+<!-- .slide: data-visibility="hidden" -->
+```
 
 <!-- .element: class="markdown" -->
 
@@ -909,9 +915,11 @@ Colored <span class="text-red-400">text</span>
 
 <!-- .element: class="bg-gradient-to-r bg-clip-text !text-transparent from-green-400 via-indico-300 to-blue-500" -->
 
-    ### Gradient Text Color
+```markdown
+### Gradient Text Color
 
-    <!-- .element: class="bg-gradient-to-r bg-clip-text !text-transparent from-green-400 via-indico-300 to-blue-500" -->
+<!-- .element: class="bg-gradient-to-r bg-clip-text !text-transparent from-green-400 via-indico-300 to-blue-500" -->
+```
 
 <!-- .element: class="markdown" -->
 

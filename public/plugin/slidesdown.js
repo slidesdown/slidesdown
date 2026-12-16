@@ -627,6 +627,73 @@ export function preProcessSlides(scope) {
 }
 
 /**
+ * Finds character index ranges [start, end) of fenced code blocks in markdown.
+ * @param {string} markdown Markdown content.
+ * @returns {Array<[number, number]>} Array of [start, end) index pairs.
+ */
+function getFencedCodeRanges(markdown) {
+  const ranges = [];
+  const lineRegex = /[^\r\n]*(?:\r?\n|$)/g;
+  let fenceChar = null;
+  let fenceLength = 0;
+  let blockStart = -1;
+  let match;
+
+  while ((match = lineRegex.exec(markdown)) !== null) {
+    if (match[0].length === 0) {
+      break;
+    }
+    const line = match[0].replace(/\r?\n$/, "");
+    if (fenceChar === null) {
+      const openMatch = line.match(/^[ \t]*(`{3,}|~{3,})(.*)$/);
+      if (openMatch) {
+        const marker = openMatch[1];
+        const info = openMatch[2];
+        // Backtick fenced code blocks cannot have backticks in their info string
+        if (marker[0] !== "`" || !info.includes("`")) {
+          fenceChar = marker[0];
+          fenceLength = marker.length;
+          blockStart = match.index;
+        }
+      }
+    } else {
+      const closeMatch = line.match(/^[ \t]*(`{3,}|~{3,})[ \t]*$/);
+      if (
+        closeMatch &&
+        closeMatch[1][0] === fenceChar &&
+        closeMatch[1].length >= fenceLength
+      ) {
+        ranges.push([blockStart, match.index + match[0].length]);
+        fenceChar = null;
+        fenceLength = 0;
+        blockStart = -1;
+      }
+    }
+  }
+
+  if (fenceChar !== null) {
+    ranges.push([blockStart, markdown.length]);
+  }
+
+  return ranges;
+}
+
+/**
+ * Checks whether a character index falls within any [start, end) range.
+ * @param {number} index Character index.
+ * @param {Array<[number, number]>} ranges Array of [start, end) index pairs.
+ * @returns {boolean} True if index is inside any range.
+ */
+function isIndexInRanges(index, ranges) {
+  for (let i = 0; i < ranges.length; i++) {
+    if (index >= ranges[i][0] && index < ranges[i][1]) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
  * Parses a data string into multiple slides based on the passed in separator arguments.
  * @param {string} markdown Markdown content.
  * @param {object} options Slidify options.
@@ -644,6 +711,7 @@ function slidify(markdown, options) {
     verticalSeparatorRegex = new RegExp(
       options.verticalSeparator ? "|" + options.verticalSeparator : "",
     );
+  const fencedCodeRanges = getFencedCodeRanges(markdown);
   let matches,
     lastIndex = 0,
     isHorizontal,
@@ -652,6 +720,9 @@ function slidify(markdown, options) {
   const sectionStack = [];
   // iterate until all blocks between separators are stacked up
   while ((matches = separatorRegex.exec(markdown)) !== null) {
+    if (isIndexInRanges(matches.index, fencedCodeRanges)) {
+      continue;
+    }
     // determine direction (horizontal by default)
     isHorizontal = horizontalSeparatorRegex.test(matches[0]);
     if (!isHorizontal && wasHorizontal) {

@@ -288,6 +288,99 @@ describe("Basic parsing", () => {
     expect(section.children[1].children[0].tagName).toBe("CODE");
     expect(section.children[1].children[0].className).toBe("yaml");
   });
+
+  test("When # comment signs are at the beginning of lines inside fenced code, then they do not split slides or become headings.", async () => {
+    SECTION.setAttribute(
+      "data-markdown-plain",
+      [
+        "# hello",
+        "```bash",
+        "# level 1 comment",
+        "## level 2 comment",
+        "### level 3 comment",
+        "echo 'ok'",
+        "```",
+        "## next slide",
+      ].join("\n"),
+    );
+    const metadata = await preProcessSlides(DIV);
+    expect(metadata).toStrictEqual({});
+    await convertMarkdownToSlides(DIV, marked);
+    expect(DIV.children.length).toBe(2);
+    const firstSlide = DIV.children[0];
+    expect(firstSlide.children.length).toBe(2);
+    expect(firstSlide.children[0].tagName).toBe("H1");
+    expect(firstSlide.children[1].tagName).toBe("PRE");
+    expect(firstSlide.children[1].children[0].className).toBe("bash");
+    expect(firstSlide.children[1].children[0].textContent).toBe(
+      [
+        "# level 1 comment",
+        "## level 2 comment",
+        "### level 3 comment",
+        "echo 'ok'",
+      ].join("\n"),
+    );
+    const secondSlide = DIV.children[1];
+    expect(secondSlide.children.length).toBe(1);
+    expect(secondSlide.children[0].tagName).toBe("H2");
+    expect(secondSlide.children[0].textContent).toBe("next slide");
+  });
+
+  test("When # comment signs are inside tilde fenced code or nested fences, then they do not split slides.", async () => {
+    SECTION.setAttribute(
+      "data-markdown-plain",
+      [
+        "# hello",
+        "~~~python",
+        "# tilde comment",
+        "~~~",
+        "````markdown",
+        "```",
+        "# nested fence comment",
+        "````",
+      ].join("\n"),
+    );
+    const metadata = await preProcessSlides(DIV);
+    expect(metadata).toStrictEqual({});
+    await convertMarkdownToSlides(DIV, marked);
+    expect(DIV.children.length).toBe(1);
+    const section = DIV.children[0];
+    expect(section.children.length).toBe(3);
+    expect(section.children[1].tagName).toBe("PRE");
+    expect(section.children[1].children[0].textContent).toBe(
+      "# tilde comment",
+    );
+    expect(section.children[2].tagName).toBe("PRE");
+    expect(section.children[2].children[0].textContent).toBe(
+      "```\n# nested fence comment",
+    );
+  });
+
+  test("When # comment signs are inside an indented fenced code block or after inline backticks, then fenced code stays intact and headings outside still split.", async () => {
+    SECTION.setAttribute(
+      "data-markdown-plain",
+      [
+        "# hello",
+        "- item",
+        "  ```sh",
+        "  # indented comment",
+        "  ```",
+        "```inline```",
+        "## next slide",
+      ].join("\n"),
+    );
+    const metadata = await preProcessSlides(DIV);
+    expect(metadata).toStrictEqual({});
+    await convertMarkdownToSlides(DIV, marked);
+    expect(DIV.children.length).toBe(2);
+    const firstSlide = DIV.children[0];
+    const code = firstSlide.querySelector("pre code");
+    assert.isNotNull(code);
+    expect(code.textContent).toBe("# indented comment");
+    const secondSlide = DIV.children[1];
+    expect(secondSlide.children[0].tagName).toBe("H2");
+    expect(secondSlide.children[0].textContent).toBe("next slide");
+  });
 });
 
 describe("Relative URL rewriting", () => {
