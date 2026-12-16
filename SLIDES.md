@@ -51,41 +51,49 @@ autoSlide: 0
 > Presentations at the speed of Markdown<br /><small>Powered by
 > <a href="https://revealjs.com/">reveal.js</a></small>
 
-<!-- .element: style="background: rgba(255, 255, 255, 0.3)" -->
+<!-- .element: class="bg-white/60 backdrop-blur-sm rounded-xl px-6 py-3 shadow-sm" -->
 
 <img
-  src="https://analytics.41ppl.com/backend/log/noscript?pid=1a0Noy8x1J6H"
-  alt=""
-  referrerpolicy="no-referrer-when-downgrade"
+src="https://analytics.41ppl.com/backend/log/noscript?pid=1a0Noy8x1J6H"
+alt=""
+referrerpolicy="no-referrer-when-downgrade"
 />
 
 <style>
-/* highlight headings nicely so they stand out against the background */
+/* Clean pill backdrop so headings remain legible over background images */
 h2, h3 {
-  filter: drop-shadow(10px 10px 7px white);
-  border-radius: 0.2em;
-  background-color: rgb(255 255 255 / 0.5);
-  padding-left: 1em;
-  padding-right: 1em;
+  border-radius: 0.35em;
+  background-color: rgb(255 255 255 / 0.82);
+  backdrop-filter: blur(6px);
+  padding: 0.15em 0.7em;
+  box-shadow: 0 4px 20px rgb(0 0 0 / 0.08);
 }
 h1, h2, h3 {
   width: fit-content;
-  margin: 0 auto 2rem auto !important;
+  margin: 0 auto 1.75rem auto !important;
+}
+kbd {
+  display: inline-block;
+  padding: 0.1em 0.45em;
+  font-size: 0.8em;
+  font-family: monospace;
+  background: rgb(248 250 252);
+  border: 1px solid rgb(203 213 225);
+  border-radius: 0.3em;
+  box-shadow: 0 1px 0 rgb(148 163 184);
 }
 </style>
 
-## Hi!
+## Welcome
 
 <!-- .slide: data-background-image="https://unsplash.com/photos/kfDHPpCQEBQ/download?ixid=M3wxMjA3fDB8MXxzZWFyY2h8MTF8fHNpbXBsZSUyMHBhcGVyfGVufDB8fHx8MTcyMzk5NjQ5OHwy&force=true&w=1920" -->
 
-> Slidesdown makes it simple to quickly turn an idea into a beautiful
-> presentation. A [Markdown file](https://slidesdown.github.io/learn.html) is
-> all you need!
+> Turn a plain [Markdown file](https://slidesdown.github.io/learn.html) into a
+> polished presentation in seconds.
 >
-> Press <span class="bg-white/50 inline rounded-xl px-2">Space</span> to advance
-> through this presentation.
+> Press <kbd>Space</kbd> to advance, or <kbd>Esc</kbd> for slide overview.
 
-<!-- .element: style="background: rgba(255, 255, 255, 0.3)" -->
+<!-- .element: class="bg-white/75 backdrop-blur-sm rounded-xl px-6 py-4 shadow-sm" -->
 
 <!-- generated with
 !deno run --allow-read --allow-write https://deno.land/x/remark_format_cli@0.4.0/remark-format.js --maxdepth 2 %
@@ -98,182 +106,183 @@ h1, h2, h3 {
 1. [Introduction](#introduction)
 2. [Basics](#basics)
 3. [Layouts](#layouts)
-4. [Animations](#animations)
-5. [Background](#background)
-6. [Pictures and Icons](#pictures-and-icons)
-7. [Advanced Formatting](#advanced-formatting)
+4. [Backgrounds](#backgrounds)
+5. [Pictures & Icons](#pictures--icons)
+6. [Styling](#styling)
+7. [Animations](#animations)
 8. [Charts](#charts)
 9. [Diagrams](#diagrams)
+10. [Thank you](#thank-you)
+
+<!-- .element: class="grid grid-cols-2 gap-6 text-left bg-white/80 backdrop-blur-sm rounded-2xl m-0 py-8 pl-24 pr-8 shadow-md" style="column-count: 2;  column-gap: 100px;"  -->
 
 ## Introduction
 
 <!-- .slide: data-background-image="https://unsplash.com/photos/1_CMoFsPfso/download?force=true&w=1920" -->
 
-### Features
+### Why Slidesdown?
 
-- Focus: No setup, just write Markdown
-- Sharable: [Create links](https://slidesdown.github.io/loader.html) to public
-  slides or store whole presentations in a link
-- Offline First: Local [CLI avaiable](https://github.com/slidesdown/slidesdown)
-- Multiplex Mode: Jointly view slides via a dynamically generated URL
-- Professional: PDF export, custom themes, and UnoCSS styling
-- Visualizations: Charts and diagrams via
-  [Apache ECharts](https://echarts.apache.org/) and
-  [mermaid.js](https://mermaid.js.org/)
-- .. and many more
+- **Zero Setup** — Write Markdown, present immediately
+- **Shareable** — [Load public slides](https://slidesdown.github.io/loader.html)
+  or embed decks in a URL
+- **Offline First** — Local
+  [CLI available](https://github.com/slidesdown/slidesdown)
+- **Multiplex Mode** — Sync audiences live via a generated URL
+- **Design Ready** — PDF export, themes, and UnoCSS utilities
+- **Rich Visuals** — Native [Apache ECharts](https://echarts.apache.org/) and
+  [Mermaid](https://mermaid.js.org/)
 
-<!-- .element: class="text-4xl" -->
-
-### Learn how it works
-
-<!-- - [Introduction video to slidesdown](https://youtu.be/ZNXvQGsk_wA) -->
-
-- [Guide to Slidesdown](https://slidesdown.github.io/learn.html)
-- Learn by example from other
-  [presentations](https://github.com/slidesdown/slidesdown/blob/main/examples)
+<!-- .element: class="text-3xl space-y-2 bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-sm" -->
 
 ### Keyboard Shortcuts
 
-- `<Space>` advances to next slide
-- `<Shift-Space>` goes to previous slide
-- `<f>` enters full-screen mode
-- `<s>` shows speaker notes
-- `<.>` pauses slideshow
-- `<e>` toggles print view
-- `<Esc>` toggles slide overview
-- `<Alt-Left Mouse Button>` or `<Ctrl-Left Mouse Button>` zooms into slide
+<div class="bg-white/85 backdrop-blur-sm rounded-2xl p-6 shadow-sm text-2xl">
+
+| Key                                                  | Action                |
+| ---------------------------------------------------- | --------------------- |
+| <kbd>Space</kbd> / <kbd>Shift</kbd>+<kbd>Space</kbd> | Next / previous slide |
+| <kbd>F</kbd>                                         | Toggle fullscreen     |
+| <kbd>S</kbd>                                         | Open speaker notes    |
+| <kbd>E</kbd>                                         | Toggle PDF print view |
+| <kbd>Esc</kbd>                                       | Slide overview        |
+| <kbd>.</kbd>                                         | Pause presentation    |
+| <kbd>Alt</kbd>+Click / <kbd>Ctrl</kbd>+Click         | Zoom into slide       |
+
+</div>
 
 notes:
 
-- Some
-- speaker
-- notes
+- Speaker notes appear when pressing `s`.
+- Great for keeping cues off-screen while presenting.
 
-### Draw on Slides
+### Interactive Canvas
 
-![draw](./figures/draw.webp)
+<div class="grid grid-cols-2 gap-6 items-center">
+  <figure class="bg-white/80 rounded-xl p-3 shadow-sm">
+    <img src="./figures/draw.webp" alt="Draw on slides" class="rounded-lg m-auto" />
+    <figcaption class="text-xl mt-2">Annotate directly on slides</figcaption>
+  </figure>
+  <figure class="bg-white/80 rounded-xl p-3 shadow-sm">
+    <img src="./figures/blackboard.webp" alt="Open blackboard" class="rounded-lg m-auto" />
+    <figcaption class="text-xl mt-2">Switch to a full blackboard</figcaption>
+  </figure>
+</div>
 
-### Open Blackboard
+### Learn More
 
-![blackboard](./figures/blackboard.webp)
+- [Slidesdown Guide](https://slidesdown.github.io/learn.html)
+- [Example Presentations](https://github.com/slidesdown/slidesdown/blob/main/examples)
 
----
-
-<h2>See for yourself..</h2>
-
-<!-- .slide: data-background-image="https://unsplash.com/photos/q1RZ6fAR-i4/download?ixid=M3wxMjA3fDB8MXxzZWFyY2h8MTZ8fGRpc2NvdmVyfGVufDB8fHx8MTcyMzk5NDM4N3wy&force=true&w=1920" -->
+<!-- .element: class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-sm" -->
 
 ## Basics
 
 <!-- .slide: data-background-image="https://unsplash.com/photos/nDd3dIkkOLo/download?force=true&w=1920" -->
 
-### Headings
+### Slide Structure
 
-<div class="grid grid-cols-2">
+<div class="grid grid-cols-2 gap-6 items-center">
+<div class="text-left text-2xl space-y-3">
 
-<div>
-  <h1>h1</h1>
-  <h2>h2</h2>
-  <h3>h3</h3>
-</div>
-
-```markdown
-# h1
-
-## h2
-
-### h3
-```
-
-<!-- .element: class="markdown" -->
+- `##` or `---` creates a **horizontal** slide
+- `###` or `|||` creates a **vertical** slide
+- `data-visibility="hidden"` hides a slide from the deck
 
 </div>
-
-|||
-
-Slide without heading.
 
 ```markdown
 <!-- Horizontal slide -->
 
 ---
 
-content
+Content
 
 <!-- Vertical slide -->
 
-|||
+||| Content
 
-content
-```
+<!-- Hidden slide -->
 
-<!-- .element: class="markdown" -->
-
-### Next comes a hidden slide
-
-Can you see it?
-
-```markdown
-### Hidden slide
+### Draft Slide
 
 <!-- .slide: data-visibility="hidden" -->
 ```
 
-<!-- .element: class="markdown" -->
+</div>
 
-### Hidden slide
+### Hidden Slide
 
 <!-- .slide: data-visibility="hidden" -->
 
-### Text formatting
+This slide is hidden during presentation.
 
-Regluar, _italic_, **bold**, and <u>underlined</u>.
+### Headings & Text
 
-```markdown
-Regluar, _italic_, **bold**, and <u>underlined</u>.
-```
-
-### Unordered List
-
-- Item 1
-  - Sub Item
-- Item 2
-- Item 3
+<div class="grid grid-cols-2 gap-6 items-center">
+<div class="text-left text-3xl">
+  <h1 class="!m-0 !mb-2">Heading 1</h1>
+  <h2 class="!m-0 !mb-2 !bg-transparent !shadow-none !p-0">Heading 2</h2>
+  <h3 class="!m-0 !mb-4 !bg-transparent !shadow-none !p-0">Heading 3</h3>
+  <p>Regular, <em>italic</em>, <strong>bold</strong>, <u>underlined</u>, and <code>code</code>.</p>
+  <blockquote>A famous quote</blockquote>
+</div>
 
 ```markdown
-- Item 1
-  - Sub item
-- Item 2
-- Item 3
+# Heading 1
+
+## Heading 2
+
+### Heading 3
+
+Regular, _italic_, **bold**,
+<u>underlined</u>, and `code`.
+
+> A famous quote
 ```
 
-### Ordered List
+</div>
 
-1. Item 1
-   1. Sub item
-2. Item 2
-   - Sub item unordered
-3. Item 3
+### Lists
+
+<div class="grid grid-cols-2 gap-6 items-center">
+<div class="text-left text-2xl">
+
+- Unordered item
+  - Nested item
+- Second item
+
+1. Ordered item
+   1. Nested ordered
+2. Second item
+   - Mixed nested
+
+</div>
 
 ```markdown
-1. Item 1
-   1. Sub item ordered
-2. Item 2
-   - Sub item unordered
-3. Item 3
+- Unordered item
+  - Nested item
+- Second item
+
+1. Ordered item
+   1. Nested ordered
+2. Second item
+   - Mixed nested
 ```
+
+</div>
 
 ### Links
 
-<div class="grid grid-cols-2 items-center">
+<div class="grid grid-cols-2 gap-6 items-center">
+<div class="flex flex-col items-center gap-4">
 
 [Text link](https://github.com/slidesdown/slidesdown)
 
 <figure>
 
-[![A picture](https://images.unsplash.com/photo-1595503240812-7286dafaddc1?ixlib=rb-1.2.1\&q=80\&fm=jpg\&crop=entropy\&cs=tinysrgb\&w=640) <!-- .element: style="width: 30%" -->](https://unsplash.com/photos/x9yfTxHpj5w)
+[![A picture](https://images.unsplash.com/photo-1595503240812-7286dafaddc1?ixlib=rb-1.2.1\&q=80\&fm=jpg\&crop=entropy\&cs=tinysrgb\&w=640) <!-- .element: class="w-36 rounded-lg shadow-md m-auto" -->](https://unsplash.com/photos/x9yfTxHpj5w)
 
-<figcaption>Picture link</figcaption>
+<figcaption class="text-xl mt-1">Image link</figcaption>
 </figure>
 
 </div>
@@ -281,42 +290,14 @@ Regluar, _italic_, **bold**, and <u>underlined</u>.
 ```markdown
 [Text link](https://github.com/slidesdown/slidesdown)
 
-Picture link
-
-[![A picture](https://...)](https://...)
+[![Image link](https://...)](https://...)
 ```
 
 </div>
 
-### Quotes
+### Code & Line Highlighting
 
-A famous quote
-
-```markdown
-> A famous quote
-```
-
-### Code Highlighting
-
-```javascript
-function hello(msg) {
-  alert(`Hello ${msg}`);
-}
-
-hello("world!");
-```
-
-````markdown
-```javascript
-function hello(msg) {
-  alert(`Hello ${msg}`);
-}
-
-hello("world!");
-```
-````
-
-### Code Highlighting with highlighted Line
+<div class="grid grid-cols-2 gap-6 items-center">
 
 ```javascript[2]
 function hello(msg) {
@@ -336,11 +317,18 @@ hello("world!");
 ```
 ````
 
-### Math formulas
+</div>
 
-$$ \sum_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6} $$
+### Math Formulas
+
+<div class="grid grid-cols-2 gap-6 items-center">
+<div>
+
+$$ \sum\_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6} $$
 
 $$ e^{\pi i}=-1 $$
+
+</div>
 
 ```markdown
 $$ \sum_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6} $$
@@ -348,403 +336,126 @@ $$ \sum_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6} $$
 $$ e^{\pi i}=-1 $$
 ```
 
-### Table
+</div>
 
-| Tables        |      Are      |  Cool |
-| ------------- | :-----------: | ----: |
-| column 3 is   | right-aligned | $1600 |
-| column 2 is   |   centered    |   $12 |
-| zebra stripes |   are neat    |    $1 |
+### Tables
+
+<div class="grid grid-cols-2 gap-6 items-center">
+<div class="text-2xl">
+
+| Column | Alignment |  Value |
+| ------ | :-------: | -----: |
+| Left   |  Center   | $1,600 |
+| Row 2  |  Center   |    $12 |
+| Row 3  |  Center   |     $1 |
+
+</div>
 
 ```markdown
-| Tables        |      Are      |  Cool |
-| ------------- | :-----------: | ----: |
-| column 3 is   | right-aligned | $1600 |
-| column 2 is   |   centered    |   $12 |
-| zebra stripes |   are neat    |    $1 |
+| Column | Alignment |  Value |
+| ------ | :-------: | -----: |
+| Left   |  Center   | $1,600 |
+| Row 2  |  Center   |    $12 |
+| Row 3  |  Center   |     $1 |
 ```
+
+</div>
 
 ## Layouts
 
 <!-- .slide: data-background-image="https://unsplash.com/photos/WaWSbX44KIo/download?ixid=M3wxMjA3fDB8MXxzZWFyY2h8OHx8bGF5b3V0fGVufDB8fHx8MTcyMzk5NDY5OHwy&force=true&w=1920" -->
 
-### 1 Column
+### Column Grids
 
-<div class="grid grid-cols-2">
-
-<article>
-<div class="flex flex-col">
-Shopping List
-
-- Bread
-- Milk
-- Butter
-
+<div class="grid grid-cols-2 gap-6 items-center">
+<div class="space-y-4 text-xl text-left">
+<div class="grid grid-cols-2 gap-3">
+  <div class="bg-slate-100 rounded-lg p-3"><strong>Col 1</strong><br />Bread, Milk</div>
+  <div class="bg-slate-100 rounded-lg p-3"><strong>Col 2</strong><br />Sleep, Work</div>
 </div>
-
-<div class="flex flex-col">
-Task List
-
-- Sleep
-- Eat
-- Work
-
+<div class="grid grid-cols-3 gap-3">
+  <div class="bg-sky-100 rounded-lg p-3"><strong>1</strong><br />Bread</div>
+  <div class="bg-sky-100 rounded-lg p-3"><strong>2</strong><br />Sleep</div>
+  <div class="bg-sky-100 rounded-lg p-3"><strong>3</strong><br />Travel</div>
 </div>
-
-<div class="flex flex-col">
-Bucket List
-
-- ...
-
 </div>
-</article>
 
 ```markdown
-<div class="flex flex-col">
-Shopping List
-
-- Bread
-- Milk
-- Butter
-
+<div class="grid grid-cols-2 gap-3">
+  <div>Col 1</div>
+  <div>Col 2</div>
 </div>
 
-<div class="flex flex-col">
-Task List
-
-- Sleep
-- Eat
-- Work
-
-</div>
-
-<div class="flex flex-col">
-Bucket List
-
-- ...
-
+<div class="grid grid-cols-3 gap-3">
+  <div>1</div>
+  <div>2</div>
+  <div>3</div>
 </div>
 ```
 
 </div>
 
-### 2 Columns
+### Named Grid Areas
 
-<div class="grid grid-cols-2">
-
-<div class="grid grid-cols-2">
-<div class="flex flex-col">
-Shopping List
-
-- Bread
-- Milk
-- Butter
-
-</div>
-
-<div class="flex flex-col">
-Task List
-
-- Sleep
-- Eat
-- Work
-
-</div>
-
-<div class="flex flex-col">
-Bucket List
-
-- ...
-
-</div>
-</div>
-
-```markdown
-<div class="grid grid-cols-2">
-<div class="flex flex-col">
-Shopping List
-
-- Bread
-- Milk
-- Butter
-
-</div>
-
-<div class="flex flex-col">
-Task List
-
-- Sleep
-- Eat
-- Work
-
-</div>
-
-<div class="flex flex-col">
-Bucket List
-
-- ...
-
-</div>
-</div>
-```
-
-</div>
-
-### 3 Columns
-
-<div class="grid grid-cols-3">
-<div class="flex flex-col">
-Shopping List
-
-- Bread
-- Milk
-- Butter
-
-</div>
-
-<div class="flex flex-col">
-Task List
-
-- Sleep
-- Eat
-- Work
-
-</div>
-
-<div class="flex flex-col">
-Bucket List
-
-- ...
-
-</div>
-
-</div>
-
-```markdown
-<div class="grid grid-cols-3">
-...
-</div>
-```
-
-### Complex: Grid
-
-<div class="grid grid-cols-2 gap-3 align-center justify-center">
-<div class="grid gap-3 [grid-template:_'header_header'_'sidebar_main'_/_40%_60%]">
-
-<div class="grid-area-[header] flex flex-col bg-green c-white">
-Shopping List
-
-- Bread
-- Milk
-- Butter
-
-</div>
-
-<div class="grid-area-[sidebar] flex flex-col bg-blue c-white">
-Task List
-
-- Sleep
-- Eat
-- Work
-
-</div>
-
-<div class="grid-area-[main] flex flex-col bg-red c-white">
-Bucket List
-
-- NYC
-- Tokyo
-- Singapore
-
-</div>
+<div class="grid grid-cols-2 gap-6 items-center">
+<div class="grid gap-3 text-xl text-white [grid-template:_'header_header'_'sidebar_main'_/_40%_60%]">
+  <div class="grid-area-[header] bg-emerald-600 rounded-lg p-3">
+    <strong>Header</strong> — Shopping: Bread, Milk
+  </div>
+  <div class="grid-area-[sidebar] bg-sky-600 rounded-lg p-3">
+    <strong>Sidebar</strong> — Tasks: Sleep, Work
+  </div>
+  <div class="grid-area-[main] bg-rose-600 rounded-lg p-3">
+    <strong>Main</strong> — Bucket: NYC, Tokyo
+  </div>
 </div>
 
 ```markdown
 <div class="grid gap-3 [grid-template:_'header_header'_'sidebar_main'_/_40%_60%]">
-
-<div class="grid-area-[header] flex flex-col bg-green c-white">
-Shopping List
-
-- Bread
-- Milk
-- Butter
-
-</div>
-
-<div class="grid-area-[sidebar] flex flex-col bg-blue c-white">
-Task List
-
-- Sleep
-- Eat
-- Work
-
-</div>
-
-<div class="grid-area-[main] flex flex-col bg-red c-white">
-Bucket List
-
-- NYC
-- Tokyo
-- Singapore
-
+  <div class="grid-area-[header] bg-emerald-600">Header</div>
+  <div class="grid-area-[sidebar] bg-sky-600">Sidebar</div>
+  <div class="grid-area-[main] bg-rose-600">Main</div>
 </div>
 ```
 
 </div>
 
-### Complex: Slide Grid
+### Full-Slide Grid
 
-<!-- .element: class="grid-area-[header] bg-blue text-white! before-content-['Heading:_']" -->
-<!-- .slide: class="grid! [grid-template:_'aside_main'_'aside_header'_'code_code'] gap-2 text-white" -->
+<!-- .element: class="grid-area-[header] bg-sky-600 text-white! rounded-lg before-content-['Heading:_']" -->
 
-<aside class="grid-area-[aside] bg-green p-2">
+<!-- .slide: class="grid! [grid-template:_'aside_main'_'aside_header'_'code_code'] gap-3" -->
+
+<aside class="grid-area-[aside] bg-emerald-600 text-white rounded-lg p-4 text-left text-2xl">
 
 - Aside section
 
 </aside>
 
-<main class="grid-area-[main] bg-red p-2">
+<main class="grid-area-[main] bg-rose-600 text-white rounded-lg p-4 text-left text-2xl">
 
 - Main section
-- Freely arrange elements
-- inside a grid that encompasses the whole slide
+- Freely arrange elements across the entire slide
 
 </main>
 
-<main class="grid-area-[code] text-2xl">
+<div class="grid-area-[code] text-xl">
 
 ```markdown
-<!-- .element: class="grid-area-[header] bg-blue text-white! before-content-['Heading:_']" -->
-<!-- .slide: class="grid! [grid-template:_'aside_main'_'aside_header'] gap-2 text-white" -->
+<!-- .element: class="grid-area-[header] bg-sky-600 text-white!" -->
+<!-- .slide: class="grid! [grid-template:_'aside_main'_'aside_header'] gap-3" -->
 
-<aside class="grid-area-[aside] bg-green p-2">
-
-- Aside section
-
-</aside>
-
-<main class="grid-area-[main] bg-red p-2">
-
-- Main section
-- Freely arrange elements
-- inside a grid that encompasses the whole slide
-
-</main>
+<aside class="grid-area-[aside] bg-emerald-600">Aside</aside>
+<main class="grid-area-[main] bg-rose-600">Main</main>
 ```
 
-</footer>
-
-## Animations
-
-<!-- .slide: data-background-image="https://unsplash.com/photos/KHipnBn7sdY/download?ixid=M3wxMjA3fDB8MXxzZWFyY2h8MTR8fG1vdmVtZW50fGVufDB8fHx8MTcyMzk5NDgyNnwy&force=true&w=1920" -->
-
-### Incremental Lists
-
-- Item 1 <!-- .element: class="fragment" -->
-- Item 2 <!-- .element: class="fragment" -->
-- Item 3 <!-- .element: class="fragment" -->
-
-```markdown
-- Item 1 <!-- .element: class="fragment" -->
-- Item 2 <!-- .element: class="fragment" -->
-- Item 3 <!-- .element: class="fragment" -->
-```
-
-### Fragments
-
-<div class="grid grid-cols-2 items-center justify-items-center">
-  <img src="https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?ixlib=rb-1.2.1\&q=80\&fm=jpg\&crop=entropy\&cs=tinysrgb\&w=640" style="width: 70%;" />
-  <img src="https://images.unsplash.com/photo-1587613864521-9ef8dfe617cc?ixlib=rb-1.2.1\&q=80\&fm=jpg\&crop=entropy\&cs=tinysrgb\&w=640" style="width: 40%;" />
-<!-- .element: class="fragment" -->
 </div>
 
-```markdown
-<div class="grid grid-cols-2 items-center justify-items-center">
-<img src="https://..." />
-<img src="https://..." />
-<!-- .element: class="fragment" -->
-</div>
-```
-
-### Animated List
-
-<!-- .slide: data-auto-animate="1" -->
-
-- Item 1
-- Item 3
-- Item 4
-
-```markdown
-<!-- .slide: data-auto-animate="1" -->
-
-- Item 1
-- Item 3
-- Item 4
-```
-
-### Animated List
-
-<!-- .slide: data-auto-animate="1" -->
-
-- Item 1
-- Item 2
-- Item 3
-- Item 4
-
-```markdown
-<!-- .slide: data-auto-animate="1" -->
-
-- Item 1
-- Item 2
-- Item 3
-- Item 4
-```
-
-### Animated Colored Boxes
-
-<!-- .slide: data-auto-animate="1" -->
-
-<div class="grid grid-cols-3 items-center justify-items-center">
-<div data-id="1" class="size-32 rounded-xs bg-blue-300 c-yellow-300">App 1</div>
-<div data-id="2" class="size-48 rounded-lg bg-red-300 c-red-800">App 2</div>
-<div data-id="3" class="size-64 rounded-full bg-green-300 c-green-800">Circle</div>
-</div>
-
-```markdown
-<!-- .slide: data-auto-animate="1" -->
-
-<div class="grid grid-cols-3 items-center justify-items-center">
-<div data-id="1" class="size-32 rounded-xs bg-blue-300 c-yellow-300">App 1</div>
-<div data-id="2" class="size-48 rounded-lg bg-red-300 c-red-800">App 2</div>
-<div data-id="3" class="size-64 rounded-full bg-green-300 c-green-800">Circle</div>
-</div>
-```
-
-### Animated Colored Boxes
-
-<!-- .slide: data-auto-animate="1" -->
-
-<div class="grid grid-cols-3 items-center justify-items-center">
-<div data-id="3" class="size-64 rounded-full bg-green-300 c-green-800">Circle</div>
-<div data-id="2" class="size-48 rounded-lg bg-red-300 c-red-800">App 2</div>
-<div data-id="1" class="size-32 rounded-xs bg-blue-300 c-yellow-300">App 1</div>
-</div>
-
-```markdown
-<!-- .slide: data-auto-animate="1" -->
-
-<div class="grid grid-cols-3 items-center justify-items-center">
-<div data-id="3" class="size-64 rounded-full bg-green-300 c-green-800">Circle</div>
-<div data-id="2" class="size-48 rounded-lg bg-red-300 c-red-800">App 2</div>
-<div data-id="1" class="size-32 rounded-xs bg-blue-300 c-yellow-300">App 1</div>
-</div>
-```
-
-## Background
+## Backgrounds
 
 <!-- .slide: data-background-image="https://unsplash.com/photos/QMDap1TAu0g/download?ixid=M3wxMjA3fDB8MXxzZWFyY2h8NTh8fHNpbXBsZXxlbnwwfHx8fDE3MjM5MjkxOTh8Mg&force=true&w=1920" -->
 
-### Colored background
+### Solid Color
 
 <!-- .slide: data-background-color="#78a5e9" -->
 
@@ -752,7 +463,7 @@ Bucket List
 <!-- .slide: data-background-color="#78a5e9" -->
 ```
 
-### Gradient background
+### Gradient
 
 <!-- .slide: data-background-gradient="linear-gradient(to right, rgb(59, 130, 246), rgb(168, 85, 247), rgb(236, 72, 153))" -->
 
@@ -760,9 +471,11 @@ Bucket List
 <!-- .slide: data-background-gradient="linear-gradient(to right, rgb(59, 130, 246), rgb(168, 85, 247), rgb(236, 72, 153))" -->
 ```
 
-See [gradient.codes](https://gradienty.codes/) for more gradient colors.
+Explore gradients at [gradienty.codes](https://gradienty.codes/).
 
-### Background image
+<!-- .element: class="bg-white/75 rounded-lg px-4 py-1 w-fit m-auto text-2xl" -->
+
+### Background Image
 
 <!-- .slide: data-background-image="https://images.unsplash.com/photo-1499892477393-f675706cbe6e?ixlib=rb-1.2.1\&q=80\&fm=jpg\&crop=entropy\&cs=tinysrgb\&w=640" -->
 
@@ -770,249 +483,373 @@ See [gradient.codes](https://gradienty.codes/) for more gradient colors.
 <!-- .slide: data-background-image="https://..." -->
 ```
 
-## Pictures and Icons
+## Pictures & Icons
 
 <!-- .slide: data-background-image="https://unsplash.com/photos/iCx-ANNHyDo/download?ixid=M3wxMjA3fDB8MXxzZWFyY2h8OHx8cGljdHVyZXN8ZW58MHx8fHwxNzIzOTE2NjYwfDI&force=true&w=1920" -->
 
-### Picture
+### Images & Frames
 
-![tennis](https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?ixlib=rb-1.2.1\&q=80\&fm=jpg\&crop=entropy\&cs=tinysrgb\&w=640)
-
-```markdown
-![tennis](https://...)
-```
-
-### Framed Picture
-
-<div class="grid justify-items-center">
-
-![prize](https://images.unsplash.com/photo-1555983341-918bc5fa8495?ixlib=rb-1.2.1\&q=80\&fm=jpg\&crop=entropy\&cs=tinysrgb\&w=640)
-
-<!-- .element: class="r-frame h-[20vh]" -->
-
+<div class="grid grid-cols-2 gap-6 items-center">
+<div class="grid grid-cols-2 gap-4 items-center">
+  <img src="https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=640" alt="tennis" class="rounded-lg" />
+  <img src="https://images.unsplash.com/photo-1555983341-918bc5fa8495?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=640" alt="prize" class="r-frame" />
 </div>
 
 ```markdown
-![prize](https://....)
+![tennis](https://...)
+
+![prize](https://...)
 
 <!-- .element: class="r-frame" -->
 ```
 
+</div>
+
 ### Lightbox
 
-Click the image
-
-<div class="grid justify-items-center">
-
-<img height="300" src="https://images.unsplash.com/photo-1555983341-918bc5fa8495?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=640" data-preview-image="https://images.unsplash.com/photo-1555983341-918bc5fa8495?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=1920" />
-
+<div class="grid grid-cols-2 gap-6 items-center">
+<div>
+  <p class="text-xl mb-2">Click the image to expand</p>
+  <img class="h-56 rounded-lg shadow-md m-auto cursor-pointer" src="https://images.unsplash.com/photo-1555983341-918bc5fa8495?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=640" data-preview-image="https://images.unsplash.com/photo-1555983341-918bc5fa8495?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=1920" />
 </div>
 
 ```markdown
-<img src="..." data-preview-image="..." />
+<img
+  src="thumb.jpg"
+  data-preview-image="full.jpg"
+/>
 ```
 
-### Embedded Youtube Video
+</div>
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/_PPWWRV6gbA?si=UkozGC82h2hs2wJ3" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+### Embedded Video
+
+<div class="grid grid-cols-2 gap-6 items-center">
+
+<iframe class="w-full aspect-video rounded-lg shadow-md" src="https://www.youtube.com/embed/_PPWWRV6gbA?si=UkozGC82h2hs2wJ3" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ```markdown
-<!-- 1. Open video on YouTube -->
-<!-- 2. Click share -->
-<!-- 3. Select "Embed" -->
-<!-- 4. Copy code -->
-<iframe width="560" height="315" src="https://www.youtube.com/embed/_PPWWRV6gbA?si=UkozGC82h2hs2wJ3" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe
+  src="https://www.youtube.com/embed/_PPWWRV6gbA"
+  title="YouTube video player"
+  allowfullscreen
+></iframe>
 ```
 
-### Font Awesome Icon
+</div>
 
-<div class="i-fa6-solid-face-smile m-auto"></div>
+### Icons
+
+<div class="grid grid-cols-2 gap-6 items-center">
+<div class="flex items-center justify-center gap-10">
+  <div class="i-fa6-solid-face-smile"></div>
+  <div class="i-fa6-solid-face-smile w-24 h-24 text-purple-600"></div>
+</div>
 
 ```markdown
 <div class="i-fa6-solid-face-smile"></div>
+
+<div class="i-fa6-solid-face-smile w-24 h-24 text-purple-600"></div>
 ```
 
-Many [more icons and icon sets](https://icones.js.org/) are available.
-
-### Font Awesome Icon with Color
-
-<div class="i-fa6-solid-face-smile w-[8rem] h-[8rem] c-purple m-auto"></div>
-
-```markdown
-<div class="i-fa6-solid-face-smile w-[8rem] h-[8rem] c-purple"></div>
-```
-
-### Font Awesome Stacked Icons
-
-<div class="grid grid-cols-1">
-<div class="flex flex-justify-center gap-10">
-<div class="grid grid-cols-5 grid-rows-5 w-[6rem] h-[6rem]">
-  <div class="i-fa6-solid-circle grid-area-[1/1/-1/-1] w-full h-full"></div>
-  <div class="i-fa6-solid-flag invert grid-area-[2/2/-2/-2] w-full h-full"></div>
 </div>
 
-<div class="grid grid-cols-5 grid-rows-5 w-[6rem] h-[6rem]">
+Browse thousands of icons at [icones.js.org](https://icones.js.org/).
+
+### Stacked Icons
+
+<div class="grid grid-cols-2 gap-6 items-center">
+<div class="flex justify-center gap-10">
+  <div class="grid grid-cols-5 grid-rows-5 w-24 h-24">
+    <div class="i-fa6-solid-circle grid-area-[1/1/-1/-1] w-full h-full"></div>
+    <div class="i-fa6-solid-flag invert grid-area-[2/2/-2/-2] w-full h-full"></div>
+  </div>
+  <div class="grid grid-cols-5 grid-rows-5 w-24 h-24">
+    <div class="i-fa6-solid-camera grid-area-[2/2/-2/-2] w-full h-full"></div>
+    <div class="i-fa6-solid-ban c-[tomato] grid-area-[1/1/-1/-1] w-full h-full"></div>
+  </div>
+</div>
+
+```markdown
+<div class="grid grid-cols-5 grid-rows-5 w-24 h-24">
   <div class="i-fa6-solid-camera grid-area-[2/2/-2/-2] w-full h-full"></div>
   <div class="i-fa6-solid-ban c-[tomato] grid-area-[1/1/-1/-1] w-full h-full"></div>
 </div>
-</div>
-
-```markdown
-<div class="flex flex-justify-center gap-10">
-<div class="grid grid-cols-5 grid-rows-5 w-[6rem] h-[6rem]">
-  <div class="i-fa6-solid-circle grid-area-[1/1/-1/-1] w-full h-full"></div>
-  <div class="i-fa6-solid-flag invert grid-area-[2/2/-2/-2] w-full h-full"></div>
-</div>
-
-<div class="grid grid-cols-5 grid-rows-5 w-[6rem] h-[6rem]">
-  <div class="i-fa6-solid-camera grid-area-[2/2/-2/-2] w-full h-full"></div>
-  <div class="i-fa6-solid-ban c-[tomato] grid-area-[1/1/-1/-1] w-full h-full"></div>
-</div>
-</div>
 ```
 
 </div>
 
-### FontAwesome Bullet Icons
+### Icon Bullet Lists
 
-<ul class="grid-area-[left]">
-  <li class="list-none flex gap-1 items-center"><div class="h-[calc(var(--r-main-font-size)*0.6)] w-[calc(var(--r-main-font-size)*0.6)] shrink-0"><div class="i-fa6-solid-id-badge c-blue h-full w-full"></div></div> Regular bullet icon</li>
-  <li class="list-none flex gap-1 items-center"><div class="h-[calc(var(--r-main-font-size)*0.6)] w-[calc(var(--r-main-font-size)*0.6)] shrink-0"><div class="i-fa6-solid-recycle h-full w-full"></div></div> Regular bullet icon</li>
-  <li class="list-none flex gap-1 items-center"><div class="h-[calc(var(--r-main-font-size)*0.6)] w-[calc(var(--r-main-font-size)*0.6)] shrink-0">
-      <div class="grid grid-cols-5 grid-rows-5 h-full w-full">
-        <div class="i-fa6-solid-person-digging grid-area-[2/2/-2/-2] w-full h-full"></div>
-        <div class="i-fa6-solid-ban c-[tomato] grid-area-[1/1/-1/-1] w-full h-full"></div>
-      </div>
+<div class="grid grid-cols-2 gap-6 items-center">
+<ul class="text-left space-y-2 text-4xl">
+  <li class="list-none flex gap-3 items-center">
+    <div class="i-fa6-solid-id-badge text-sky-600 shrink-0"></div>
+    ID Badge icon
+  </li>
+  <li class="list-none flex gap-3 items-center">
+    <div class="i-fa6-solid-recycle text-emerald-600 shrink-0"></div>
+    Recycle icon
+  </li>
+  <li class="list-none flex gap-3 items-center">
+    <div class="grid grid-cols-5 grid-rows-5 w-7 h-7 shrink-0">
+      <div class="i-fa6-solid-person-digging grid-area-[2/2/-2/-2] w-full h-full"></div>
+      <div class="i-fa6-solid-ban c-[tomato] grid-area-[1/1/-1/-1] w-full h-full"></div>
     </div>
-    Stacked bullet icon</li>
+    Stacked icon
+  </li>
 </ul>
 
 ```markdown
-<ul>
-  <li class="list-none flex gap-1 items-center"><div class="h-[calc(var(--r-main-font-size)*0.6)] w-[calc(var(--r-main-font-size)*0.6)] shrink-0"><div class="i-fa6-solid-id-badge c-blue h-full w-full"></div></div> Regular bullet icon</li>
-  <li class="list-none flex gap-1 items-center"><div class="h-[calc(var(--r-main-font-size)*0.6)] w-[calc(var(--r-main-font-size)*0.6)] shrink-0"><div class="i-fa6-solid-recycle h-full w-full"></div></div> Regular bullet icon</li>
-  <li class="list-none flex gap-1 items-center"><div class="h-[calc(var(--r-main-font-size)*0.6)] w-[calc(var(--r-main-font-size)*0.6)] shrink-0">
-      <div class="grid grid-cols-5 grid-rows-5 h-full w-full">
-        <div class="i-fa6-solid-person-digging grid-area-[2/2/-2/-2] w-full h-full"></div>
-        <div class="i-fa6-solid-ban c-[tomato] grid-area-[1/1/-1/-1] w-full h-full"></div>
-      </div>
-    </div>
-    Stacked bullet icon</li>
-</ul>
+<li class="list-none flex gap-3 items-center">
+  <div class="i-fa6-solid-id-badge text-sky-600"></div>
+  ID Badge icon
+</li>
 ```
 
-## Advanced Formatting
+</div>
+
+## Styling
 
 <!-- .slide: data-background-image="https://unsplash.com/photos/gxdctlHPVYk/download?ixid=M3wxMjA3fDB8MXxzZWFyY2h8NXx8YWR2YW5jZWQlMjBza2lsbHxlbnwwfHx8fDE3MjM5OTQ5NDJ8Mg&force=true&w=1920" -->
 
-### Colored <span class="text-red-400">text</span>
+### Text Colors & Gradients
+
+<div class="grid grid-cols-2 gap-6 items-center">
+<div class="space-y-4">
+  <p>Colored <span class="text-rose-500 font-semibold">text</span></p>
+  <p class="font-bold bg-gradient-to-r bg-clip-text !text-transparent from-emerald-500 via-indigo-500 to-sky-500">
+    Gradient Text Color
+  </p>
+</div>
 
 ```markdown
-Colored <span class="text-red-400">text</span>
-```
+Colored <span class="text-rose-500">text</span>
 
-### Gradient Text
-
-<!-- .element: class="bg-gradient-to-r bg-clip-text !text-transparent from-green-400 via-indico-300 to-blue-500" -->
-
-```markdown
-### Gradient Text Color
-
-<!-- .element: class="bg-gradient-to-r bg-clip-text !text-transparent from-green-400 via-indico-300 to-blue-500" -->
-```
-
-<!-- .element: class="markdown" -->
-
-### Box Shadow
-
-<div class="grid grid-cols-2 gap-10">
-
-<span class="shadow">
-Shadow regular.
+<span class="bg-gradient-to-r bg-clip-text !text-transparent from-emerald-500 via-indigo-500 to-sky-500">
+  Gradient Text Color
 </span>
+```
 
-<span class="shadow-md">
-Shadow medium.
-</span>
+</div>
 
-<span class="shadow-lg">
-Shadow large.
-</span>
+### Box Shadows
 
-<span class="shadow-xl">
-Shadow x-large.
-</span>
-
+<div class="grid grid-cols-2 gap-6 items-center">
+<div class="grid grid-cols-2 gap-6 text-xl">
+  <div class="bg-white rounded-lg p-4 shadow">shadow</div>
+  <div class="bg-white rounded-lg p-4 shadow-md">shadow-md</div>
+  <div class="bg-white rounded-lg p-4 shadow-lg">shadow-lg</div>
+  <div class="bg-white rounded-lg p-4 shadow-xl">shadow-xl</div>
 </div>
 
 ```markdown
-<span class="shadow">Shadow regular.</span>
-<span class="shadow-md">Shadow medium.</span>
-<span class="shadow-lg">Shadow large.</span>
-<span class="shadow-xl">Shadow x-large.</span>
+<div class="shadow">shadow</div>
+<div class="shadow-md">shadow-md</div>
+<div class="shadow-lg">shadow-lg</div>
+<div class="shadow-xl">shadow-xl</div>
 ```
 
-### Colored Boxes
+</div>
 
-<div class="grid grid-cols-3 items-center justify-items-center">
-<div class="size-32 rounded-xs bg-blue-300 c-yellow-300">App 1</div>
-<div class="size-48 rounded-lg bg-red-300 c-red-800">App 2</div>
-<div class="size-64 rounded-full bg-green-300 c-green-800">Circle</div>
+### Shapes & Colored Boxes
+
+<div class="grid grid-cols-2 gap-6 items-center">
+<div class="flex items-center justify-center gap-4 text-white text-xl font-semibold">
+  <div class="flex items-center justify-center size-24 rounded-xs bg-sky-500">Box 1</div>
+  <div class="flex items-center justify-center size-32 rounded-lg bg-rose-500">Box 2</div>
+  <div class="flex items-center justify-center size-40 rounded-full bg-emerald-500">Circle</div>
 </div>
 
 ```markdown
-<div class="grid grid-cols-3 items-center justify-items-center">
-<div class="size-32 rounded-xs bg-blue-300 c-yellow-300">App 1</div>
-<div class="size-48 rounded-lg bg-red-300 c-red-800">App 2</div>
-<div class="size-64 rounded-full bg-green-300 c-green-800">Circle</div>
-</div>
+<div class="size-24 rounded-xs bg-sky-500">Box 1</div>
+<div class="size-32 rounded-lg bg-rose-500">Box 2</div>
+<div class="size-40 rounded-full bg-emerald-500">Circle</div>
 ```
 
-### Font Awesome Buttons
+</div>
 
-<div class="grid grid-cols-3 items-center justify-items-center">
-<div class="flex items-center justify-center size-32 rounded-xs shadow-xs bg-blue-300 c-yellow-300"><div class="i-fa6-solid-thumbs-up"></div></div>
-<div class="text-4xl flex items-center justify-center size-48 rounded-lg shadow-lg bg-red-300 c-red-800"><div class="i-fa6-solid-thumbtack"></div></div>
-<div class="text-6xl flex items-center justify-center size-64 rounded-full shadow-xl bg-green-300 c-green-800"><div class="i-fa6-solid-headphones"></div></div>
+### Icon Buttons
+
+<div class="grid grid-cols-2 gap-6 items-center">
+<div class="flex items-center justify-center gap-5 text-white">
+  <div class="flex items-center justify-center size-24 rounded-xs shadow-sm bg-sky-500">
+    <div class="i-fa6-solid-thumbs-up"></div>
+  </div>
+  <div class="text-4xl flex items-center justify-center size-32 rounded-lg shadow-lg bg-rose-500">
+    <div class="i-fa6-solid-thumbtack"></div>
+  </div>
+  <div class="text-5xl flex items-center justify-center size-40 rounded-full shadow-xl bg-emerald-500">
+    <div class="i-fa6-solid-headphones"></div>
+  </div>
 </div>
 
 ```markdown
-<div class="grid grid-cols-3 items-center justify-items-center">
-<div class="flex items-center justify-center size-32 rounded-xs shadow-xs bg-blue-300 c-yellow-300"><div class="i-fa6-solid-thumbs-up"></div></div>
-<div class="text-4xl flex items-center justify-center size-48 rounded-lg shadow-lg bg-red-300 c-red-800"><div class="i-fa6-solid-thumbtack"></div></div>
-<div class="text-6xl flex items-center justify-center size-64 rounded-full shadow-xl bg-green-300 c-green-800"><div class="i-fa6-solid-headphones"></div></div>
+<div class="flex items-center justify-center size-24 rounded-xs shadow-sm bg-sky-500">
+  <div class="i-fa6-solid-thumbs-up"></div>
 </div>
 ```
+
+</div>
 
 ### Picture Buttons
 
-<div class="grid grid-cols-4 items-center justify-items-center">
-<div class="size-32 rounded-xs overflow-hidden bg-cover shadow-xs" style='background-image: url("https://images.unsplash.com/photo-1595537725181-0f127e2feeb2?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=640");'></div>
-<div class="size-38 rounded-lg overflow-hidden bg-cover shadow-lg" style='background-image: url("https://images.unsplash.com/photo-1595589982168-77b64bc1b485?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=640");'></div>
-<div class="size-44 rounded-xl overflow-hidden bg-cover shadow-xl" style='background-image: url("https://images.unsplash.com/photo-1595586964632-b215dfbc064a?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=640");'></div>
-<div class="size-50 rounded-full overflow-hidden bg-cover shadow-2xl" style='background-image: url("https://images.unsplash.com/photo-1595508064774-5ff825ff0f81?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=640");'></div>
+<div class="grid grid-cols-2 gap-6 items-center">
+<div class="flex items-center justify-center gap-3">
+  <div class="size-20 rounded-xs overflow-hidden bg-cover shadow-xs" style='background-image: url("https://images.unsplash.com/photo-1595537725181-0f127e2feeb2?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=640");'></div>
+  <div class="size-24 rounded-lg overflow-hidden bg-cover shadow-md" style='background-image: url("https://images.unsplash.com/photo-1595589982168-77b64bc1b485?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=640");'></div>
+  <div class="size-28 rounded-xl overflow-hidden bg-cover shadow-lg" style='background-image: url("https://images.unsplash.com/photo-1595586964632-b215dfbc064a?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=640");'></div>
+  <div class="size-32 rounded-full overflow-hidden bg-cover shadow-xl" style='background-image: url("https://images.unsplash.com/photo-1595508064774-5ff825ff0f81?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=640");'></div>
 </div>
 
 ```markdown
-<div class="grid grid-cols-4 items-center justify-items-center">
-<div class="size-32 rounded-xs overflow-hidden bg-cover shadow-xs" style='background-image: url("https://images.unsplash.com/photo-1595537725181-0f127e2feeb2?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=640");'></div>
-<div class="size-38 rounded-lg overflow-hidden bg-cover shadow-lg" style='background-image: url("https://images.unsplash.com/photo-1595589982168-77b64bc1b485?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=640");'></div>
-<div class="size-44 rounded-xl overflow-hidden bg-cover shadow-xl" style='background-image: url("https://images.unsplash.com/photo-1595586964632-b215dfbc064a?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=640");'></div>
-<div class="size-50 rounded-full overflow-hidden bg-cover shadow-2xl" style='background-image: url("https://images.unsplash.com/photo-1595508064774-5ff825ff0f81?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=640");'></div>
-</div>
+<div
+  class="size-32 rounded-full bg-cover shadow-xl"
+  style='background-image: url("https://...");'
+></div>
 ```
+
+</div>
+
+## Animations
+
+<!-- .slide: data-background-image="https://unsplash.com/photos/KHipnBn7sdY/download?ixid=M3wxMjA3fDB8MXxzZWFyY2h8MTR8fG1vdmVtZW50fGVufDB8fHx8MTcyMzk5NDgyNnwy&force=true&w=1920" -->
+
+### Incremental Lists
+
+<div class="grid grid-cols-2 gap-6 items-center">
+<div class="text-left">
+
+- First point <!-- .element: class="fragment" -->
+- Second point <!-- .element: class="fragment" -->
+- Third point <!-- .element: class="fragment" -->
+
+</div>
+
+```markdown
+- First point <!-- .element: class="fragment" -->
+- Second point <!-- .element: class="fragment" -->
+- Third point <!-- .element: class="fragment" -->
+```
+
+</div>
+
+### Fragment Elements
+
+<div class="grid grid-cols-2 gap-6 items-center">
+<div class="grid grid-cols-2 gap-4 items-center">
+  <img src="https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=640" class="rounded-lg shadow-md" />
+  <img src="https://images.unsplash.com/photo-1587613864521-9ef8dfe617cc?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=640" class="rounded-lg shadow-md" />
+  <!-- .element: class="fragment" -->
+</div>
+
+```markdown
+<img src="first.jpg" />
+<img src="second.jpg" />
+<!-- .element: class="fragment" -->
+```
+
+</div>
+
+### Auto-Animate List (Step 1)
+
+<!-- .slide: data-auto-animate="1" -->
+
+<div class="grid grid-cols-2 gap-6 items-center">
+<div class="text-left">
+
+- Item 1
+- Item 3
+- Item 4
+
+</div>
+
+```markdown
+<!-- .slide: data-auto-animate="1" -->
+
+- Item 1
+- Item 3
+- Item 4
+```
+
+</div>
+
+### Auto-Animate List (Step 2)
+
+<!-- .slide: data-auto-animate="1" -->
+
+<div class="grid grid-cols-2 gap-6 items-center">
+<div class="text-left">
+
+- Item 1
+- Item 2
+- Item 3
+- Item 4
+
+</div>
+
+```markdown
+<!-- .slide: data-auto-animate="1" -->
+
+- Item 1
+- Item 2
+- Item 3
+- Item 4
+```
+
+</div>
+
+### Auto-Animate Shapes (Step 1)
+
+<!-- .slide: data-auto-animate="1" -->
+
+<div class="grid grid-cols-2 gap-6 items-center">
+<div class="flex items-center justify-center gap-4 text-white text-xl font-semibold">
+  <div data-id="1" class="flex items-center justify-center size-24 rounded-xs bg-sky-500">Box 1</div>
+  <div data-id="2" class="flex items-center justify-center size-32 rounded-lg bg-rose-500">Box 2</div>
+  <div data-id="3" class="flex items-center justify-center size-40 rounded-full bg-emerald-500">Circle</div>
+</div>
+
+```markdown
+<!-- .slide: data-auto-animate="1" -->
+
+<div data-id="1" class="size-24 bg-sky-500">Box 1</div>
+<div data-id="2" class="size-32 bg-rose-500">Box 2</div>
+<div data-id="3" class="size-40 bg-emerald-500">Circle</div>
+```
+
+</div>
+
+### Auto-Animate Shapes (Step 2)
+
+<!-- .slide: data-auto-animate="1" -->
+
+<div class="grid grid-cols-2 gap-6 items-center">
+<div class="flex items-center justify-center gap-4 text-white text-xl font-semibold">
+  <div data-id="3" class="flex items-center justify-center size-40 rounded-full bg-emerald-500">Circle</div>
+  <div data-id="2" class="flex items-center justify-center size-32 rounded-lg bg-rose-500">Box 2</div>
+  <div data-id="1" class="flex items-center justify-center size-24 rounded-xs bg-sky-500">Box 1</div>
+</div>
+
+```markdown
+<!-- .slide: data-auto-animate="1" -->
+
+<div data-id="3" class="size-40 bg-emerald-500">Circle</div>
+<div data-id="2" class="size-32 bg-rose-500">Box 2</div>
+<div data-id="1" class="size-24 bg-sky-500">Box 1</div>
+```
+
+</div>
 
 ## Charts
 
 <!-- .slide: data-background-image="https://unsplash.com/photos/IrRbSND5EUc/download?force=true&w=1920" -->
 
-via [Apache ECharts](https://echarts.apache.org)
+Powered by [Apache ECharts](https://echarts.apache.org)
 
 ### Line Chart
 
-With toolbox buttons:
-
-<div class="grid grid-cols-2 items-center justify-items-center">
+<div class="grid grid-cols-2 gap-6 items-center">
 
 ```echarts
 {
@@ -1025,17 +862,13 @@ With toolbox buttons:
   },
   "xAxis": {
     "type": "category",
-    "data": [ "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun" ]
+    "data": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
   },
-  "yAxis": {
-    "type": "value"
-  },
-  "series": [
-    {
-      "data": [ 150, 230, 224, 218, 135, 147, 260 ],
-      "type": "line"
-    }
-  ]
+  "yAxis": { "type": "value" },
+  "series": [{
+    "data": [150, 230, 224, 218, 135, 147, 260],
+    "type": "line"
+  }]
 }
 ```
 
@@ -1043,63 +876,41 @@ With toolbox buttons:
 ```echarts
 {
   "toolbox": {
-    "feature": {
-      "dataZoom": {},
-      "restore": {},
-      "saveAsImage": {}
-    }
+    "feature": { "dataZoom": {}, "restore": {}, "saveAsImage": {} }
   },
-  "xAxis": {
-    "type": "category",
-    "data": [ "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun" ]
-  },
-  "yAxis": {
-    "type": "value"
-  },
-  "series": [
-    {
-      "data": [ 150, 230, 224, 218, 135, 147, 260 ],
-      "type": "line"
-    }
-  ]
+  "xAxis": { "type": "category", "data": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] },
+  "yAxis": { "type": "value" },
+  "series": [{ "data": [150, 230, 224, 218, 135, 147, 260], "type": "line" }]
 }
 ```
 ````
 
+</div>
+
 ### Bar Chart
 
-<div class="grid grid-cols-2 items-center justify-items-center">
+<div class="grid grid-cols-2 gap-6 items-center">
 
 ```echarts
 {
   "xAxis": {
-    "data": ["shirt", "cardigan", "chiffon"]
+    "data": ["Shirt", "Cardigan", "Chiffon"]
   },
   "yAxis": {},
-  "series": [
-    {
-      "name": "sales",
-      "type": "bar",
-      "data": [5, 20, 36]
-    }
-  ]
+  "series": [{
+    "name": "Sales",
+    "type": "bar",
+    "data": [5, 20, 36]
+  }]
 }
 ```
 
 ````markdown
 ```echarts
 {
-  "xAxis": {
-    "data": ["shirt", "cardigan", "chiffon"]
-  },
+  "xAxis": { "data": ["Shirt", "Cardigan", "Chiffon"] },
   "yAxis": {},
-  "series": [
-    {
-      "name": "sales",
-      "type": "bar",
-      "data": [5, 20, 36]
-    }
-  ]
+  "series": [{ "name": "Sales", "type": "bar", "data": [5, 20, 36] }]
 }
 ```
 ````
@@ -1108,229 +919,99 @@ With toolbox buttons:
 
 ### Stacked Area Chart
 
-<div class="grid grid-cols-2 items-center justify-items-center">
+<div class="grid grid-cols-2 gap-6 items-center">
 
 ```echarts
 {
-  "tooltip": {
-    "trigger": "axis",
-    "axisPointer": {
-      "type": "cross",
-      "label": {
-        "backgroundColor": "#6a7985"
-      }
-    }
+  "tooltip": { "trigger": "axis" },
+  "legend": { "data": ["Email", "Ads", "Direct", "Search"] },
+  "xAxis": {
+    "type": "category",
+    "boundaryGap": false,
+    "data": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
   },
-  "legend": {
-    "data": [
-      "Email",
-      "Union Ads",
-      "Video Ads",
-      "Direct",
-      "Search Engine"
-    ]
-  },
-  "grid": {
-    "left": "3%",
-    "right": "4%",
-    "bottom": "3%",
-    "containLabel": true
-  },
-  "xAxis": [
-    {
-      "type": "category",
-      "boundaryGap": false,
-      "data": [
-        "Mon",
-        "Tue",
-        "Wed",
-        "Thu",
-        "Fri",
-        "Sat",
-        "Sun"
-      ]
-    }
-  ],
-  "yAxis": [
-    {
-      "type": "value"
-    }
-  ],
+  "yAxis": { "type": "value" },
   "series": [
-    {
-      "name": "Email",
-      "type": "line",
-      "stack": "Total",
-      "areaStyle": {},
-      "emphasis": {
-        "focus": "series"
-      },
-      "data": [
-        120,
-        132,
-        101,
-        134,
-        90,
-        230,
-        210
-      ]
-    },
-    {
-      "name": "Union Ads",
-      "type": "line",
-      "stack": "Total",
-      "areaStyle": {},
-      "emphasis": {
-        "focus": "series"
-      },
-      "data": [
-        220,
-        182,
-        191,
-        234,
-        290,
-        330,
-        310
-      ]
-    },
-    {
-      "name": "Video Ads",
-      "type": "line",
-      "stack": "Total",
-      "areaStyle": {},
-      "emphasis": {
-        "focus": "series"
-      },
-      "data": [
-        150,
-        232,
-        201,
-        154,
-        190,
-        330,
-        410
-      ]
-    },
-    {
-      "name": "Direct",
-      "type": "line",
-      "stack": "Total",
-      "areaStyle": {},
-      "emphasis": {
-        "focus": "series"
-      },
-      "data": [
-        320,
-        332,
-        301,
-        334,
-        390,
-        330,
-        320
-      ]
-    },
-    {
-      "name": "Search Engine",
-      "type": "line",
-      "stack": "Total",
-      "label": {
-        "show": true,
-        "position": "top"
-      },
-      "areaStyle": {},
-      "emphasis": {
-        "focus": "series"
-      },
-      "data": [
-        820,
-        932,
-        901,
-        934,
-        1290,
-        1330,
-        1320
-      ]
-    }
+    { "name": "Email", "type": "line", "stack": "Total", "areaStyle": {}, "data": [120, 132, 101, 134, 90, 230, 210] },
+    { "name": "Ads", "type": "line", "stack": "Total", "areaStyle": {}, "data": [220, 182, 191, 234, 290, 330, 310] },
+    { "name": "Direct", "type": "line", "stack": "Total", "areaStyle": {}, "data": [320, 332, 301, 334, 390, 330, 320] },
+    { "name": "Search", "type": "line", "stack": "Total", "areaStyle": {}, "data": [820, 932, 901, 934, 1290, 1330, 1320] }
   ]
 }
 ```
 
 ````markdown
 ```echarts
-{"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","label":{"backgroundColor":"#6a7985"}}},
-"legend":{"data":["Email","Union Ads","Video Ads","Direct","Search Engine"]},"grid":{"left":"3%",
-"right":"4%","bottom":"3%","containLabel":true},"xAxis":[{"type":"category","boundaryGap":false,
-"data":["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]}],"yAxis":[{"type":"value"}],"series":
-[{"name":"Email","type":"line","stack":"Total","areaStyle":{},
-"emphasis":{"focus":"series"},"data":[120,132,101,134,90,230,210]},{"name":"Union Ads","type":"line",
-"stack":"Total","areaStyle":{},"emphasis":{"focus":"series"},"data":[220,182,191,234,290,330,310]},
-{"name":"Video Ads","type":"line","stack":"Total","areaStyle":{},"emphasis":{"focus":"series"},
-"data":[150,232,201,154,190,330,410]},{"name":"Direct","type":"line","stack":"Total","areaStyle":{},
-"emphasis":{"focus":"series"},"data":[320,332,301,334,390,330,320]},{"name":"Search Engine","type":"line"
-,"stack":"Total","label":{"show":true,"position":"top"},"areaStyle":{},"emphasis":{"focus":"series"},
-"data":[820,932,901,934,1290,1330,1320]}]}
+{
+  "tooltip": { "trigger": "axis" },
+  "legend": { "data": ["Email", "Ads", "Direct", "Search"] },
+  "xAxis": { "type": "category", "boundaryGap": false, "data": ["Mon", "Tue", ...] },
+  "yAxis": { "type": "value" },
+  "series": [
+    { "name": "Email", "type": "line", "stack": "Total", "areaStyle": {}, "data": [...] },
+    { "name": "Ads", "type": "line", "stack": "Total", "areaStyle": {}, "data": [...] }
+  ]
+}
 ```
 ````
 
 </div>
 
-### More Examples
+### More Chart Examples
 
-See [docs](https://echarts.apache.org/examples/en/index.html)
+Explore the
+[Apache ECharts Gallery](https://echarts.apache.org/examples/en/index.html) for
+more chart types.
 
 ## Diagrams
 
 <!-- .slide: data-background-image="https://unsplash.com/photos/lFtttcsx5Vk/download?force=true&w=1920" -->
 
-via [mermaid.js](https://mermaid.js.org/)
+Powered by [mermaid.js](https://mermaid.js.org/)
 
 ### Flowchart
 
-<div class="grid grid-cols-2 items-center justify-items-center">
+<div class="grid grid-cols-2 gap-6 items-center">
 
 ```mermaid
 graph LR
   A --- B
-  B-->C
-  B-->D;
+  B --> C
+  B --> D
 ```
 
 ````markdown
 ```mermaid
 graph LR
   A --- B
-  B-->C
-  B-->D;
+  B --> C
+  B --> D
 ```
 ````
 
 </div>
 
-### Flowchart Complex
+### Decision Flowchart
 
-<div class="grid grid-cols-2 items-center justify-items-center">
+<div class="grid grid-cols-2 gap-6 items-center">
 
 ```mermaid
 graph TD
-    A[Enter Chart Definition] --> B(Preview)
-    B --> C{decide}
-    C --> D[Keep]
-    C --> E[Edit Definition]
-    E --> B
-    D --> F[Save Image and Code]
-    F --> B
+  A[Draft] --> B(Preview)
+  B --> C{Approve?}
+  C -->|Yes| D[Publish]
+  C -->|No| E[Edit]
+  E --> B
 ```
 
 ````markdown
 ```mermaid
 graph TD
-    A[Enter Chart Definition] --> B(Preview)
-    B --> C{decide}
-    C --> D[Keep]
-    C --> E[Edit Definition]
-    E --> B
-    D --> F[Save Image and Code]
-    F --> B
+  A[Draft] --> B(Preview)
+  B --> C{Approve?}
+  C -->|Yes| D[Publish]
+  C -->|No| E[Edit]
+  E --> B
 ```
 ````
 
@@ -1338,21 +1019,21 @@ graph TD
 
 ### Sequence Diagram
 
-<div class="grid grid-cols-2 items-center justify-items-center">
+<div class="grid grid-cols-2 gap-6 items-center">
 
 ```mermaid
 sequenceDiagram
-    Alice->>John: Hello John, how are you?
-    John-->>Alice: Great!
-    Alice-)John: See you later!
+  Alice->>John: Hello John, how are you?
+  John-->>Alice: Great!
+  Alice-)John: See you later!
 ```
 
 ````markdown
 ```mermaid
 sequenceDiagram
-    Alice->>John: Hello John, how are you?
-    John-->>Alice: Great!
-    Alice-)John: See you later!
+  Alice->>John: Hello John, how are you?
+  John-->>Alice: Great!
+  Alice-)John: See you later!
 ```
 ````
 
@@ -1360,12 +1041,11 @@ sequenceDiagram
 
 ### State Diagram
 
-<div class="grid grid-cols-2 items-center justify-items-center">
+<div class="grid grid-cols-2 gap-6 items-center">
 
 ```mermaid
 stateDiagram-v2
   [*] --> Still
-  Still --> [*]
   Still --> Moving
   Moving --> Still
   Moving --> Crash
@@ -1376,7 +1056,6 @@ stateDiagram-v2
 ```mermaid
 stateDiagram-v2
   [*] --> Still
-  Still --> [*]
   Still --> Moving
   Moving --> Still
   Moving --> Crash
@@ -1388,53 +1067,49 @@ stateDiagram-v2
 
 ### Entity Relationship Diagram
 
-<div class="grid grid-cols-2 items-center justify-items-center">
+<div class="grid grid-cols-2 gap-6 items-center">
 
 ```mermaid
 erDiagram
-    CUSTOMER ||--o{ ORDER : places
-    ORDER ||--|{ LINE-ITEM : contains
-    CUSTOMER }|..|{ DELIVERY-ADDRESS : uses
+  CUSTOMER ||--o{ ORDER : places
+  ORDER ||--|{ LINE-ITEM : contains
+  CUSTOMER }|..|{ DELIVERY-ADDRESS : uses
 ```
 
 ````markdown
 ```mermaid
 erDiagram
-    CUSTOMER ||--o{ ORDER : places
-    ORDER ||--|{ LINE-ITEM : contains
-    CUSTOMER }|..|{ DELIVERY-ADDRESS : uses
+  CUSTOMER ||--o{ ORDER : places
+  ORDER ||--|{ LINE-ITEM : contains
+  CUSTOMER }|..|{ DELIVERY-ADDRESS : uses
 ```
 ````
 
 </div>
 
-### User Journey Diagram
+### User Journey
 
-<div class="grid grid-cols-2 items-center justify-items-center">
+<div class="grid grid-cols-2 gap-6 items-center">
 
 ```mermaid
 journey
-    title My working day
-    section Go to work
-      Make tea: 5: Me
-      Go upstairs: 3: Me
-      Do work: 1: Me, Cat
-    section Go home
-      Go downstairs: 5: Me
-      Sit down: 5: Me
+  title My working day
+  section Morning
+    Make tea: 5: Me
+    Start work: 3: Me
+  section Evening
+    Relax: 5: Me, Cat
 ```
 
 ````markdown
 ```mermaid
 journey
-    title My working day
-    section Go to work
-      Make tea: 5: Me
-      Go upstairs: 3: Me
-      Do work: 1: Me, Cat
-    section Go home
-      Go downstairs: 5: Me
-      Sit down: 5: Me
+  title My working day
+  section Morning
+    Make tea: 5: Me
+    Start work: 3: Me
+  section Evening
+    Relax: 5: Me, Cat
 ```
 ````
 
@@ -1442,45 +1117,40 @@ journey
 
 ### Git Graph
 
-<div class="grid grid-cols-2 items-center justify-items-center">
+<div class="grid grid-cols-2 gap-6 items-center">
 
 ```mermaid
 gitGraph
-   commit
-   commit
-   branch develop
-   checkout develop
-   commit
-   commit
-   checkout main
-   merge develop
-   commit
-   commit
+  commit
+  branch develop
+  checkout develop
+  commit
+  commit
+  checkout main
+  merge develop
+  commit
 ```
 
 ````markdown
 ```mermaid
 gitGraph
-   commit
-   commit
-   branch develop
-   checkout develop
-   commit
-   commit
-   checkout main
-   merge develop
-   commit
-   commit
+  commit
+  branch develop
+  checkout develop
+  commit
+  commit
+  checkout main
+  merge develop
+  commit
 ```
 ````
 
 </div>
 
----
-
-<h2 class="bg-white/50 inline rounded-xl px-2" >Thank you</h2>
+## Thank you
 
 <!-- .slide: data-background-image="https://unsplash.com/photos/h4KYT7X1HM4/download?ixid=M3wxMjA3fDB8MXxzZWFyY2h8MTN8fHRoYW5rJTIweW91fGVufDB8fHx8MTcyMzk2ODcwMHwy&force=true&w=1920" -->
 
-<strong>for using
-<a href="https://github.com/slidesdown/slidesdown">Slidesdown</a></strong>
+<div class="bg-white/80 backdrop-blur-sm rounded-2xl px-8 py-4 shadow-sm w-fit m-auto">
+  for using <a href="https://github.com/slidesdown/slidesdown"><strong>Slidesdown</strong></a>
+</div>
