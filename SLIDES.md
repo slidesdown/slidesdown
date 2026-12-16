@@ -44,7 +44,7 @@ autoSlide: 0
 # Icons: https://icones.js.org and https://unocss.dev/presets/icons
 ---
 
-# <img src="/logo.svg" alt="logo" height="0.8em" style="height: 0.8em; margin: 0" /> Slidesdown
+# <img src="/logo.svg" alt="logo" height="0.8em" style="height: 0.8em; margin: 0" /> Slidesdown<sup><a href="https://github.com/slidesdown/slidesdown"><div class="bg-blue-500 size-6 i-fa6-brands-github"></div></a></sup>
 
 <!-- .slide: data-background-gradient="radial-gradient(#ccfbf1, #ffe4e6)" -->
 
