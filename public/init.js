@@ -14,6 +14,7 @@ import RevealMermaid from "reveal-mermaid";
 // import * as PdfExport from "reveal-pdfexport";
 // import * as RevealChalkboard from "reveal-chalkboard";
 // import * as RevealCustomControls from "reveal-customcontrols";
+import hljsNushell from "highlight-nushell";
 import SlidesDown from "slidesdown";
 
 // computeURL builds a URL to a raw markdown file from a short human-typable
@@ -208,6 +209,9 @@ async function main(defaults) {
     multiplex,
     dependencies,
     hash: true,
+    highlight: {
+      beforeHighlight: (hljs) => hljs.registerLanguage("nushell", hljsNushell),
+    },
     // mathjax2: {
     //   mathjax: "/vendor/mathjax/MathJax.js"
     // },
