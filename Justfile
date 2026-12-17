@@ -3,6 +3,7 @@
 
 import '.justlib/default.just'
 import '.justlib/bump.just'
+import '.justlib/docker.just'
 
 # Integration with nodejs package.json scripts, see https://just.systems/man/en/chapter_65.html
 
@@ -177,32 +178,13 @@ _bump_files CURRENT_VERSION NEW_VERSION: update-all build
     open package.json | upsert version $new_version | save -f package.json; git add package.json
     open --raw index.html | str replace -r 'name="generator" content="[^\"]*"' $'name="generator" content="slidesdown ($new_version)"' | save -f index.html; git add index.html
     open --raw slidesdown | str replace -r 'let VERSION = .*' $'let VERSION = "($new_version)"' | save -f slidesdown; git add slidesdown
-    open --raw Dockerfile | str replace -r '(LABEL org.opencontainers.image.ref.name)=.*' $'${1}="slidesdown/slidesdown:($new_version)"' | str replace -r '(LABEL org.opencontainers.image.version)=.*' $'${1}="($new_version)"' | str replace -r '(LABEL org.opencontainers.image.revision)=.*' $'${1}="($new_version)"' | save -f Dockerfile; git add Dockerfile
+    # open --raw Dockerfile | str replace -r '(LABEL org.opencontainers.image.ref.name)=.*' $'${1}="slidesdown/slidesdown:($new_version)"' | str replace -r '(LABEL org.opencontainers.image.version)=.*' $'${1}="($new_version)"' | str replace -r '(LABEL org.opencontainers.image.revision)=.*' $'${1}="($new_version)"' | save -f Dockerfile; git add Dockerfile
     if ("published/.git" | path exists) {
       cd published
       git add . | ignore
       git commit -a -m "chore(ci): upstream update" | ignore
       git push | ignore
     }
-
-# Build updated docker image and push it
-[group('release')]
-release: docker-build docker-push
-
-# Build docker images
-[group('development')]
-docker-build: build
-    #!/usr/bin/env nu
-    let tag = (git describe --tags --abbrev=0 --dirty)
-    docker build -t slidesdown/slidesdown:latest -t $"slidesdown/slidesdown:($tag)" .
-
-# Push docker images
-[group('development')]
-docker-push:
-    #!/usr/bin/env nu
-    docker push slidesdown/slidesdown:latest
-    let tag = (git describe --tags --abbrev=0)
-    docker push $"slidesdown/slidesdown:($tag)"
 
 # Run tests
 [group('development')]

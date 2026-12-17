@@ -328,7 +328,7 @@ xdg-open "https://slidesdown.github.io/?slides=${URL}"
 ### Build
 
 - Run `just build` to recreate the `docs/` folder
-- Run `just build-docker` to build a new docker image
+- Run `just docker-build` to build a new docker image
 
 ### Release
 
