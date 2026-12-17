@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.5.0] - 2026-12-17
+
+### Documentation
+
+- Cleanup demo slide
+- Add github icon to demo slides
+
+### Features
+
+- Add support for # comments in fenced code
+- Add nushell highlighting
+
+### Miscellaneous Tasks
+
+- Update dependencies
+- Update dependencies
+- Migrate Docker container to nix
+- Update dependencies
+
 ## [1.4.9] - 2026-11-23
 
 ### Miscellaneous Tasks
